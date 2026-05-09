@@ -1,5 +1,0 @@
-#Start recording tcl command: 3/2/2026 09:56:15
-#Project Location: F:/MyJob/PoF_TMR_A1/Radiant_EFS/EFS; Project name: EFS
-prj_open "F:/MyJob/PoF_TMR_A1/Radiant_EFS/EFS/EFS.rdf"
-prj_run Export -impl impl_1
-#Stop recording: 3/2/2026 14:25:17
