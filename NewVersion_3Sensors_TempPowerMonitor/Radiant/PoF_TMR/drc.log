@@ -1,0 +1,98 @@
+DRC: Design Rule Check Radiant Software (64-bit) 2025.2.0.48.0
+Fri May  8 16:41:24 2026
+
+ERROR <71003031> - IO placement will fail due to Bank Vccio compatibility. To correct this issue, please use more Bank VCCIO compatible IO attribute combinations, reduce the number of different IO attribute combinations, and/or change to a larger device with more IO Banks.
+The following is information that can help with addressing the IO placement Bank VCCIO compatibility issue:
+Design has 24 IOs to be placed across 3 IO Banks
+	Bank 0 with capacity 17 can/should have Bank VCCIO value(s) [1.8] based on current design Constraints
+	Bank 1 with capacity 14 can/should have Bank VCCIO value(s) [1.8] based on current design Constraints
+	Bank 2 with capacity 8 can/should have Bank VCCIO value(s) [1.8] based on current design Constraints
+Port iClk can have Bank Vccio value(s) [3.3]
+Port iEn can have Bank Vccio value(s) [3.3]
+Port iRstN can have Bank Vccio value(s) [3.3]
+Port oSCK can have Bank Vccio value(s) [3.3]
+Port iSDO can have Bank Vccio value(s) [3.3]
+Port oData[10] can have Bank Vccio value(s) [3.3]
+Port oData[6] can have Bank Vccio value(s) [3.3]
+Port oData[8] can have Bank Vccio value(s) [3.3]
+Port oData[9] can have Bank Vccio value(s) [3.3]
+Port oData[0] can have Bank Vccio value(s) [3.3]
+Port oData[15] can have Bank Vccio value(s) [3.3]
+Port oData[13] can have Bank Vccio value(s) [3.3]
+Port oCNV can have Bank Vccio value(s) [3.3]
+Port oSDI can have Bank Vccio value(s) [3.3]
+Port oData[7] can have Bank Vccio value(s) [3.3]
+Port oData[11] can have Bank Vccio value(s) [3.3]
+Port oData[5] can have Bank Vccio value(s) [3.3]
+Port oData[3] can have Bank Vccio value(s) [3.3]
+Port oData[4] can have Bank Vccio value(s) [3.3]
+Port oData[1] can have Bank Vccio value(s) [3.3]
+Port oData[14] can have Bank Vccio value(s) [3.3]
+Port oDataValid can have Bank Vccio value(s) [3.3]
+Port oData[12] can have Bank Vccio value(s) [3.3]
+Port oData[2] can have Bank Vccio value(s) [3.3]
+
+WARNING <1027013> - No port matched 'oLED0'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (1) : Can't resolve object 'oLED0' in constraint 'ldc_set_location -site {39} [get_ports oLED0]'.
+WARNING <1027013> - No port matched 'oLED1'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (2) : Can't resolve object 'oLED1' in constraint 'ldc_set_location -site {40} [get_ports oLED1]'.
+WARNING <1027013> - No port matched 'oLED2'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (3) : Can't resolve object 'oLED2' in constraint 'ldc_set_location -site {41} [get_ports oLED2]'.
+WARNING <1027013> - No port matched 'iClk_12MHz'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (4) : Can't resolve object 'iClk_12MHz' in constraint 'ldc_set_location -site {20} [get_ports iClk_12MHz]'.
+WARNING <1027013> - No port matched 'oData_TxD'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (6) : Can't resolve object 'oData_TxD' in constraint 'ldc_set_location -site {12} [get_ports oData_TxD]'.
+WARNING <1027013> - No port matched 'iCmd_RxD'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (7) : Can't resolve object 'iCmd_RxD' in constraint 'ldc_set_location -site {13} [get_ports iCmd_RxD]'.
+WARNING <1027013> - No port matched 'oTMP117_SCL'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (9) : Can't resolve object 'oTMP117_SCL' in constraint 'ldc_set_location -site {4} [get_ports oTMP117_SCL]'.
+WARNING <1027013> - No port matched 'ioTMP117_SDA'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (10) : Can't resolve object 'ioTMP117_SDA' in constraint 'ldc_set_location -site {6} [get_ports ioTMP117_SDA]'.
+WARNING <1027013> - No port matched 'iTMP117_ALERT'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (11) : Can't resolve object 'iTMP117_ALERT' in constraint 'ldc_set_location -site {3} [get_ports iTMP117_ALERT]'.
+WARNING <1027013> - No port matched 'oSPI_SDI'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (13) : Can't resolve object 'oSPI_SDI' in constraint 'ldc_set_location -site {25} [get_ports oSPI_SDI]'.
+WARNING <1027013> - No port matched 'oSPI_SCK'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (14) : Can't resolve object 'oSPI_SCK' in constraint 'ldc_set_location -site {26} [get_ports oSPI_SCK]'.
+WARNING <1027013> - No port matched 'iSPI_SDO'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (15) : Can't resolve object 'iSPI_SDO' in constraint 'ldc_set_location -site {27} [get_ports iSPI_SDO]'.
+WARNING <1027013> - No port matched 'oSPI_CNV'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (16) : Can't resolve object 'oSPI_CNV' in constraint 'ldc_set_location -site {28} [get_ports oSPI_CNV]'.
+WARNING <1027013> - No port matched 'oFIFOWrFps'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (19) : Can't resolve object 'oFIFOWrFps' in constraint 'ldc_set_location -site {23} [get_ports oFIFOWrFps]'.
+WARNING <1027013> - No port matched 'oLED0'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (21) : Can't resolve object 'oLED0' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oLED0]'.
+WARNING <1027013> - No port matched 'oLED1'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (22) : Can't resolve object 'oLED1' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oLED1]'.
+WARNING <1027013> - No port matched 'oLED2'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (23) : Can't resolve object 'oLED2' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oLED2]'.
+WARNING <1027013> - No port matched 'iClk_12MHz'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (25) : Can't resolve object 'iClk_12MHz' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports iClk_12MHz]'.
+WARNING <1027013> - No port matched 'oData_TxD'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (27) : Can't resolve object 'oData_TxD' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oData_TxD]'.
+WARNING <1027013> - No port matched 'iCmd_RxD'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (28) : Can't resolve object 'iCmd_RxD' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports iCmd_RxD]'.
+WARNING <1027013> - No port matched 'ioTMP117_SDA'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (29) : Can't resolve object 'ioTMP117_SDA' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports ioTMP117_SDA]'.
+WARNING <1027013> - No port matched 'oTMP117_SCL'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (30) : Can't resolve object 'oTMP117_SCL' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oTMP117_SCL]'.
+WARNING <1027013> - No port matched 'iTMP117_ALERT'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (31) : Can't resolve object 'iTMP117_ALERT' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports iTMP117_ALERT]'.
+WARNING <1027013> - No port matched 'iSPI_SDO'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (32) : Can't resolve object 'iSPI_SDO' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports iSPI_SDO]'.
+WARNING <1027013> - No port matched 'oSPI_CNV'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (33) : Can't resolve object 'oSPI_CNV' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oSPI_CNV]'.
+WARNING <1027013> - No port matched 'oSPI_SCK'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (34) : Can't resolve object 'oSPI_SCK' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oSPI_SCK]'.
+WARNING <1027013> - No port matched 'oSPI_SDI'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (35) : Can't resolve object 'oSPI_SDI' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oSPI_SDI]'.
+WARNING <1027013> - No port matched 'oFIFOWrFps'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (36) : Can't resolve object 'oFIFOWrFps' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oFIFOWrFps]'.
+WARNING <1027013> - No port matched 'oFIFO_isFull'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (45) : Can't resolve object 'oFIFO_isFull' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oFIFO_isFull]'.
+WARNING <1027013> - No port matched 'oFIFO_isFull'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (46) : Can't resolve object 'oFIFO_isFull' in constraint 'ldc_set_location -site {21} [get_ports oFIFO_isFull]'.
+WARNING <1027013> - No port matched 'oTx_Done'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (49) : Can't resolve object 'oTx_Done' in constraint 'ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports oTx_Done]'.
+WARNING <1027013> - No port matched 'oTx_Done'.
+WARNING <1026001> - Z:/MyManjaro/HDisk/MyWork/PoF_TMR_A1/Radiant/PoF_TMR/PoF_TMR_A1_Pin_Constraint.pdc (50) : Can't resolve object 'oTx_Done' in constraint 'ldc_set_location -site {19} [get_ports oTx_Done]'.

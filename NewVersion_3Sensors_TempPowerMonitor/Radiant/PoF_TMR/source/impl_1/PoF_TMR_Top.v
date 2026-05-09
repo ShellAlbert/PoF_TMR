@@ -1,8 +1,8 @@
 //TMR chip sample frequency: 100KHz.
+//Leading head byte: 0x55.
 //AD7988-5 data width: 16-bits.
-//Temperature: 16-bits.
-//Power Consumption: 16-bits.
-//Total data size: (16+16+16)*100KHz=4.8Mbps.
+//Temperature: 8-bits.
+//Total data bandwidth: (8+16+8)*100KHz=3.2Mbps.
 
 module PoF_TMR_Top(
 
@@ -19,8 +19,14 @@ module PoF_TMR_Top(
 	output wire oSPI_SCK,
 	input wire iSPI_SDO, 
 
-    //100KHz Tick. Used to measured by an oscilloscope.
-    output wire o100KHz_Tick,
+    //The realistic FIFO Write FPS(Frame per Second). Used to measured by an oscilloscope.
+    output wire oFIFOWrFps, //IO-23.
+
+    //FIFO Is Full.
+    output wire oFIFO_isFull, //IO-21.
+
+    //UART Tx FPS(Frame per Second) Signal.
+    output wire oTxFps, //IO-19.
 
     //TMP117 I2C Interface.
     output wire oTMP117_SCL,
@@ -95,7 +101,7 @@ else begin
 end
 
 /////////////////////////////////////////////////////////
-//Read speed must be faster than Write speed to avoid overflow.
+//Reader speed must be faster than Writer speed to avoid overflow.
 wire [15:0] fifoDataIn; 
 wire [15:0] fifoDataOut;
 wire fifoWrEn;
@@ -110,12 +116,13 @@ ZFIFO myFIFO(
         .wr_data_i(fifoDataIn),
         .full_o(fifoFullFlag),
         .empty_o(fifoEmptyFlag),
-        .rd_data_o(fifoDataOut));
+        .rd_data_o(fifoDataOut));  
+assign oFIFO_isFull=fifoFullFlag;
 //////////////////////////////////////////////////////////////////////////
 ZAD7988_Adapter myAD7988(
 	.iClk(clk_48MHz_Global), //input clock.
 	.iRstN(rst_n),
-	.iEn(1'b1),
+	.iEn(1),
 
 	//AD7988 SPI-Compatible Interface.
 	.oSDI(oSPI_SDI),
@@ -124,7 +131,7 @@ ZAD7988_Adapter myAD7988(
 	.iSDO(iSPI_SDO), 
 
     //100KHz Tick. Used to measured by an oscilloscope.
-    .o100KHz_Tick(o100KHz_Tick),
+    .oFIFOWrFps(oFIFOWrFps),
 
     //Write Data Into FIFO.
     .iFIFOFullFlag(fifoFullFlag),
@@ -135,12 +142,12 @@ ZAD7988_Adapter myAD7988(
     .oLED(oLED0)
 );
 
-/////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////
 reg [15:0] Temperature_Latest;
 ZUART_Adapter myUART(
 	.iClk(clk_48MHz_Global), //input clock.
 	.iRstN(rst_n),
-	.iEn(1'b1),
+	.iEn(1),
 
     //UART.
     .oUART_TxD(oData_TxD),
@@ -153,7 +160,8 @@ ZUART_Adapter myUART(
     .iFIFODataOut(fifoDataOut),
 
     //Temperature Updated.
-    .iTempData(Temperature_Latest)
+    .iTempData(Temperature_Latest),
+    .oTxFps(oTxFps)
 );
 
 //////////////////////////////////////////////////////////////////////
@@ -203,79 +211,14 @@ else begin
         if(TMP117_DataValid) begin TMP117_En<=0; Temperature_Latest<=TMP117_RdData; step_i<=step_i+1; end
         else begin TMP117_En<=1; TMP117_Cmd<=2'b00; TMP117_RegAddr<=Temp_Result; end
     2: //LED Indicator.
-        if(cnt_delay==32'hFFFFF-1) begin cnt_delay<=0; Temp_LED<=0; step_i<=0; end
+        if(cnt_delay==32'hFFFFF-1) begin cnt_delay<=0; Temp_LED<=0; step_i<=step_i+1; end
         else begin cnt_delay<=cnt_delay+1; Temp_LED<=1; end
+    3:
+        begin step_i<=0; end
+    default:
+        begin step_i<=0; end
     endcase
 end
 assign oLED2=Temp_LED; 
 
-/*
-//driven by step_i.
-reg [7:0] step_i, step_i_return; // all variables are 8bits.
-reg [31:0] cnt_delay;
-reg [15:0] frame_head={16'h55AA};
-reg [7:0] cnt_led1;
-always @(posedge clk_48MHz_Global or negedge rst_n) 
-if(!rst_n) begin
-    step_i<=0; step_i_return<=0; 
-    tx_en<=0; tx_data<=0;
-    cnt_delay<=0; cnt_led1<=0; oLED1<=0;
-end
-else begin
-    case(step_i)
-        0: //delay 1s. gap between each ADC convertion.
-            // if(cnt_delay>=32'd5_000) begin cnt_delay<=0; step_i<=step_i+1; end
-            // else begin cnt_delay<=cnt_delay+1; end
-            if(tick_100KHz) begin step_i<=step_i+1; end
-        1: //Jump to transmit frame head bytes.
-            begin tx_data_16bits<=frame_head; step_i<=90; step_i_return<=step_i+1; end
-        2:  //capture ADC.
-            if(adc_valid) begin adc_en<=0; tx_data_16bits<=adc_data; step_i<=step_i+1; end
-            else begin adc_en<=1; end
-        3: //Jump to transmit 16bits ADC value.
-            begin step_i<=90; step_i_return<=step_i+1; end
-        4: //Read Device_Id from TMP117. 
-            if(TMP117_DataValid) begin TMP117_En<=0; tx_data_16bits<=TMP117_RdData; step_i<=step_i+1; end
-            else begin TMP117_En<=1; TMP117_Cmd<=2'b00; TMP117_RegAddr<=Device_ID; end
-        5:
-            begin step_i<=90; step_i_return<=step_i+1; end
-        6: //Read Temperature from TMP117.
-            if(TMP117_DataValid) begin TMP117_En<=0; tx_data_16bits<=TMP117_RdData; step_i<=step_i+1; end
-            else begin TMP117_En<=1; TMP117_Cmd<=2'b00; TMP117_RegAddr<=Temp_Result; end     
-        7:
-            begin step_i<=90; step_i_return<=step_i+1; end
-        8: //Read Config_Reg from TMP117.
-            if(TMP117_DataValid) begin TMP117_En<=0; tx_data_16bits<=TMP117_RdData; step_i<=step_i+1; end
-            else begin TMP117_En<=1; TMP117_Cmd<=2'b00; TMP117_RegAddr<=Config_Reg; end     
-        9:
-            begin step_i<=90; step_i_return<=step_i+1; end
-        10: //Delay 1s to check temperature and ADC.
-            if(cnt_delay>=32'd48000000) begin cnt_delay<=0; step_i<=step_i+1; end
-            else begin cnt_delay<=cnt_delay+1; end
-        11:
-            begin 
-                step_i<=0; 
-                ///////////////////////////////////////////////////////////////
-                if(cnt_led1>=8'hFF-1) begin cnt_led1<=0; oLED1<=~oLED1; end
-                else begin cnt_led1<=cnt_led1+1; end
-            end
-        //////////////////////////////////////////////////////////////////
-        90: //Tx High 8 bits.
-            begin 
-                if(tx_done) begin tx_en<=0; step_i<=step_i+1; end
-                else begin tx_en<=1; tx_data<=tx_data_16bits[15:8]; end
-            end
-        91: //Tx Low 8 bits.
-            begin
-                if(tx_done) begin tx_en<=0; step_i<=step_i+1; end
-                else begin tx_en<=1; tx_data<=tx_data_16bits[7:0]; end
-            end
-        92:
-            begin step_i<=step_i_return; end
-            
-        default:
-                begin step_i<=0; end
-    endcase
-end
-*/
 endmodule

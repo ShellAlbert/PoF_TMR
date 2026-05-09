@@ -3,12 +3,12 @@
 module ZUART_Tx
 #(parameter Freq_divider=416)
 (
-	input iClk,
-	input iRst_N,
-	input [7:0] iData,
-	
+	input wire iClk,
+	input wire iRst_N,
+	input wire [7:0] iData,
+
 	//pull down iEn to start transmition until pulse done oDone was issued.
-	input iEn,
+	input wire iEn,
 	output reg oDone,
 	output reg oTxD
 );
@@ -27,60 +27,63 @@ module ZUART_Tx
 //											| Actual (all paths) |          19.442 ns |         51.435 MHz 
 //100MHz/2MHz=5.
 //51.435MHz/2MHz=25.7175
-reg [15:0] CNT1;
+reg [15:0] cntBps;
 always @(posedge iClk or negedge iRst_N)
-if(!iRst_N) begin
-	CNT1<=0;
-end
-else if(iEn) begin 
-				if(CNT1==Freq_divider-1) begin CNT1<=0; end
-				else begin CNT1<=CNT1+1; end
+if(!iRst_N) begin cntBps<=0; end
+else begin 
+	if(iEn) begin 
+				if(cntBps==Freq_divider-1) begin cntBps<=0; end
+				else begin cntBps<=cntBps+1; end
 			end
-	else begin CNT1<=0;	end
+	else begin 
+		cntBps<=0;
+	end
+end
 
-wire tx_clk;
-assign tx_clk=(CNT1==Freq_divider-1)?1:0;
+wire tickTx;
+assign tickTx=(cntBps==Freq_divider-1)?(1):(0);
 
 //Tx: start bit(1)+data bits(8)+stop bit(1)
 //Tx Idle is High.
 //Pull Low to start transfer, start bit is Low.
 //8 bits data.
 //1 Stop bit is High.
-reg [7:0] CNT2;
-reg [8:0] CNT_Shift;
+reg [7:0] cntFSM;
+reg [7:0] cntBits;
 always @(posedge iClk or negedge iRst_N)
 if(!iRst_N) begin
 	oTxD<=1; //Idle is Zero.
-	oDone<=0; CNT2<=0; CNT_Shift<=0;
+	oDone<=0; cntFSM<=0; cntBits<=0;
 end
-else if(iEn) begin
-				case(CNT2)
-					0: //start bit(1).
-						if(tx_clk) begin oTxD<=0; CNT2<=CNT2+1; end
-					1: //data bits(8).
-						if(tx_clk) begin 
-							//oTxD<=iData[7-CNT_Shift]; //MSB first.
-							//oTxD<=iData[CNT_Shift]; //LSB first.
-							//oTxD<=~iData[CNT_Shift]; //LSB first.
-							oTxD<=iData[CNT_Shift]; //LSB first.
-							CNT2<=CNT2+1; 				
-						end
-					2: 
-						if(CNT_Shift==7) begin CNT_Shift<=0; CNT2<=CNT2+1; end
-						else begin CNT_Shift<=CNT_Shift+1; CNT2<=CNT2-1; end
-					3: //stop bit(1).
-						if(tx_clk) begin oTxD<=1; CNT2<=CNT2+1; end
-					4:	//gap between two transfer.
-						if(tx_clk) begin CNT2<=CNT2+1; end
-					5: //done signal.
-						begin oDone<=1; CNT2<=CNT2+1; end
-					6: //done signal.
-						begin oDone<=0; CNT2<=0; end
-					default:
-						begin oTxD<=1; oDone<=0; CNT2<=0; end
-				endcase
-			end
+else begin
+	if(iEn) begin
+		case(cntFSM)
+			0: //start bit(1).
+				if(tickTx) begin oTxD<=0; cntFSM<=cntFSM+1; end
+			1: //data bits(8).
+				if(tickTx) begin 
+					//oTxD<=iData[7-cntBits]; //MSB first.
+					//oTxD<=iData[cntBits]; //LSB first.
+					//oTxD<=~iData[cntBits]; //LSB first.
+					oTxD<=iData[cntBits]; //LSB first.
+
+					cntBits<=(cntBits==8-1)?(0):(cntBits+1);
+					cntFSM<=(cntBits==8-1)?(cntFSM+1):(cntFSM);
+					//issue done signal at previous clock.
+					oDone<=(cntBits==8-1)?(1):(0);		
+				end
+			2: //stop bit(1).
+				begin
+					if(tickTx) begin oTxD<=1; cntFSM<=0; end
+					/////////////////////////////////////////////////////
+					oDone<=0; 
+				end
+			default:
+				begin oTxD<=1; oDone<=0; cntFSM<=0; end
+		endcase
+	end
 	else begin
-			oTxD<=1; oDone<=0; CNT2<=0;
+			oTxD<=1; oDone<=0; cntFSM<=0; 
 		end
+end
 endmodule

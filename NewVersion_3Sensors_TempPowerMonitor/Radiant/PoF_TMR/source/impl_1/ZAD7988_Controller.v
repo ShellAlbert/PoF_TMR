@@ -29,62 +29,62 @@ module ZAD7988_Controller(
 //and forces SDO to high impedance.
 assign oSDI=1;
 
-//generate 6MHz clock.
-//48MHz/8MHz=6.
+//generate 8MHz clock.
+//48MHz/6=8MHz. 
+//48MHz/4=12MHz. t=84ns.
+//48MHz/2=24MHz. t=42ns.
 reg [15:0] cntClkPrescale;
 always @(posedge iClk or negedge iRstN)
-if(!iRstN) begin
-    cntClkPrescale<=0;
-end
+if(!iRstN) begin cntClkPrescale<=0; end
 else begin
 	if(iEn) begin
-		if(cntClkPrescale==6-1) begin cntClkPrescale<=0; end
+		if(cntClkPrescale==2-1) begin cntClkPrescale<=0; end
 		else begin cntClkPrescale<=cntClkPrescale+1; end
 	end
 	else begin cntClkPrescale<=0; end
 end
 wire tick_Clk;
-assign tick_Clk=(cntClkPrescale==6-1)?1:0;
+assign tick_Clk=(cntClkPrescale==2-1)?1:0;
 
 //Driven by step i.
 reg [7:0] step_i;
-reg [7:0] CNT1;
+reg [7:0] cnt_1;
 always @(posedge iClk or negedge iRstN)
 if(!iRstN) begin
 	step_i<=0;
-	CNT1<=0;
+	cnt_1<=0;
 	oCNV<=0; oSCK<=0;
 	oData<=0; oDataValid<=0;
 end
-else if(iEn) begin
-		case(step_i)
-		0:
-			begin oCNV<=1; step_i<=step_i+1; end
-		1:
-			//give ADC adequate time to convert.(10 clocks period)
-			//AD7988-1,Conversion time,CNV Rising Edge to Data Available, 9.5uS(Max).
-			if(tick_Clk) begin
-				if(CNT1==10-1) begin CNT1<=0; oCNV<=0; step_i<=step_i+1; end
-				else begin CNT1<=CNT1+1; end
-			end
-		2: //output 16 clock.
-			if(tick_Clk) begin
-				if(CNT1==16) begin CNT1<=0; step_i<=step_i+2; end
-				else begin oSCK<=1; CNT1<=CNT1+1; step_i<=step_i+1; end
-			end
-		3: //latch data in at falling edge.
-			if(tick_Clk) begin oSCK<=0; oData<={oData[14:0],iSDO}; step_i<=step_i-1; end
-		4:
-			begin oCNV<=1; oDataValid<=1; step_i<=step_i+1; end
-		5:
-			begin oDataValid<=0; step_i<=0; end
-		default:
-			begin step_i<=0; end
-		endcase
-end
-else begin 
-	oDataValid<=0; oData<=0;
-	oCNV<=0; oSCK<=0;
+else begin
+	if(iEn) begin
+			case(step_i)
+			0:
+				begin oCNV<=1; step_i<=step_i+1; end
+			1:
+				//give ADC adequate time to convert.(10 clocks period)
+				//AD7988-1,Conversion time,CNV Rising Edge to Data Available, 9.5uS(Max).
+				//AD7988-5,Conversion time,CNV Rising Edge to Data Available, 1.6uS(Max).
+				//9.5us/42ns=226.2
+				//1.6uS/42nS=38.1
+				if(cnt_1==60-1) begin cnt_1<=0; oCNV<=0; step_i<=step_i+1; end
+				else begin cnt_1<=cnt_1+1; end
+			2: //output 16 clock.
+					if(cnt_1==16) begin cnt_1<=0; step_i<=step_i+2; end
+					else begin oSCK<=1; cnt_1<=cnt_1+1; step_i<=step_i+1; end
+			3: //latch data in at falling edge.
+				begin oSCK<=0; oData<={oData[14:0],iSDO}; step_i<=step_i-1; end
+			4:
+				begin oCNV<=1; oDataValid<=1; step_i<=step_i+1; end
+			5:
+				begin oDataValid<=0; step_i<=0; end
+			default:
+				begin step_i<=0; end
+			endcase
+	end
+	else begin 
+		step_i<=0; oDataValid<=0; oData<=0; oCNV<=0; oSCK<=0;
+	end
 end
 
 endmodule
